@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class MateriaPrima extends Model
+{
+    //
+    use HasFactory;
+    protected $table = 'materias_primas';
+    protected $fillable = [
+        'nombre',
+        'descripcion',
+        'unidad_medida_id',
+        'costo',
+        'codigo',
+        'sort',
+    ];
+
+    public function unidadMedida()
+{
+    return $this->belongsTo(UnidadMedida::class);
+}
+
+}
